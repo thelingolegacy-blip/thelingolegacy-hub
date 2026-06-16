@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>08302: Tile Code | The Lingo Legacy</title>
+    <style>
+        body {
+            background-color: #1A1A1A;
+            color: #D4AF37;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .header-box {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.5);
+        }
+        .score-panel {
+            font-size: 1.1rem;
+            background-color: #0A0A0A;
+            padding: 8px 20px;
+            border: 2px solid #D4AF37;
+            border-radius: 4px;
+            margin-top: 8px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        #grid-board {
+            width: 340px;
+            height: 340px;
+            background-color: #0A0A0A;
+            border: 3px solid #D4AF37;
+            border-radius: 6px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 8px;
+            padding: 8px;
+            box-sizing: border-box;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.7);
+        }
+        .tile {
+            background-color: #262626;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: #D4AF37;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+        }
+        .control-notice {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #888;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-box">
+        <h1>08302: Tile Code</h1>
+        <div class="score-panel" id="score-widget">GAME COINS: 0</div>
+    </div>
+
+    <div id="grid-board">
+        <div class="tile" id="cell-0">2</div>
+        <div class="tile" id="cell-1">4</div>
+        <div class="tile" id="cell-2">8</div>
+        <div class="tile" id="cell-3"></div>
+        <div class="tile" id="cell-4"></div>
+        <div class="tile" id="cell-5">16</div>
+        <div class="tile" id="cell-6">32</div>
+        <div class="tile" id="cell-7"></div>
+        <div class="tile" id="cell-8"></div>
+        <div class="tile" id="cell-9"></div>
+        <div class="tile" id="cell-10">64</div>
+        <div class="tile" id="cell-11"></div>
+        <div class="tile" id="cell-12"></div>
+        <div class="tile" id="cell-13"></div>
+        <div class="tile" id="cell-14"></div>
+        <div class="tile" id="cell-15">128</div>
+    </div>
+
+    <div class="control-notice">USE KEYBOARD ARROWS OR SWIPE TO MERGE DESIGN SEGMENTS</div>
+
+    <script>
+        let runningScore = 128;
+        
+        // SYSTEM INTERFACE LISTENER FOR REWARDS TRANSACTIONS
+        function transmitCoinsToWallet(points) {
+            let coreCalculatedCoins = Math.floor(points * 0.5);
+            document.getElementById("score-widget").innerText = "GAME COINS: " + coreCalculatedCoins;
+            console.log("Security Layer Action: Depositing " + coreCalculatedCoins + " Coins to the Lingo Master Ledger.");
+        }
+
+        window.addEventListener('keydown', function(event) {
+            if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)) {
+                event.preventDefault(); // Block background page scrolling
+                runningScore += 4;
+                transmitCoinsToWallet(runningScore);
+            }
+        });
+    </script>
+</body>
+</html>
